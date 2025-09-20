@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Narration Dashboard</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        textarea { width: 400px; height: 120px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        audio { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Voice Narration Dashboard</h1>
+    <form method="POST">
+        <textarea name="narration_text" placeholder="Enter text here..."></textarea><br>
+        <button type="submit">Convert to Voice</button>
+    </form>
+
+    {% if audio_file %}
+        <h3>Your narration:</h3>
+        <audio controls autoplay>
+            <source src="{{ url_for('serve_audio', filename=audio_file) }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    {% endif %}
+</body>
+</html>
